@@ -1663,8 +1663,59 @@ body { font-weight: 500; font-variant-numeric: lining-nums; }
   .nav-brand-text { font-size: 0.75rem; }
 }
 </style>
+<!-- ══════════════════════════════════════════
+     META PIXEL (conjunto de datos "Weddings Project Web")
+     - autoConfig desactivado: Meta no inventa eventos solo.
+     - PageView al cargar.
+     - Contact en cada botón de WhatsApp, con content_category
+       "foto" o "video" (los botones de video van al socio).
+══════════════════════════════════════════ -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set', 'autoConfig', false, '2615195768978043');
+fbq('init', '2615195768978043');
+fbq('track', 'PageView');
+
+(function () {
+  var NUM_VIDEO = '59168572141';
+  var LUGARES = {
+    'hero-btn': 'Inicio',
+    'pf-cta': 'Portafolio',
+    'wa-cta': 'Cierre',
+    'wa-float': 'Botón flotante',
+    'nav-action': 'Menú'
+  };
+  function lugarDe(a) {
+    var card = a.closest('.pcard');
+    if (card) {
+      var name = card.querySelector('.pcard-name');
+      var txt = 'Paquete ' + (name ? name.textContent.trim() : '');
+      if (card.classList.contains('is-upgraded')) txt += ' + Sublime Experience';
+      return txt;
+    }
+    for (var k in LUGARES) if (a.classList.contains(k)) return LUGARES[k];
+    return 'Otro';
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="wa.me/"]');
+    if (!a || !window.fbq) return;
+    var servicio = a.href.indexOf('wa.me/' + NUM_VIDEO) !== -1 ? 'video' : 'foto';
+    var id = 'wa-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    fbq('track', 'Contact', {
+      content_category: servicio,
+      content_name: lugarDe(a)
+    }, { eventID: id });
+  }, true);
+})();
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=2615195768978043&ev=PageView&noscript=1"></noscript>
 
 <!-- Ícono de WhatsApp (se reutiliza con <use href="#i-wa">) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
